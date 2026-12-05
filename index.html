@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" id="html" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#421b29">
+
+    <title>ليكونيك — تجربة جمال شخصية</title>
+    <meta name="description" content="ليكونيك (Layconic) منصة جمال تساعدك على اكتشاف أندرتون البشرة، مسامية الشعر، واختيار درجات المكياج وألوان الشعر ولوحة الألوان المناسبة لك.">
+
+    <!-- أيقونة الموقع (Favicon) -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="intro" class="site-intro" aria-hidden="true">
+    <p class="intro-wordmark">LAYCONIC<span>.</span></p>
+    <span class="intro-tagline">THE BEAUTY EDIT</span>
+</div>
+
+<header class="site-header" id="top">
+    <div class="header-inner">
+        <button class="menu-button" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span>
+            <span></span>
+        </button>
+
+        <a class="wordmark" href="index.html">
+            LAYCONIC<span>.</span>
+        </a>
+
+        <nav class="nav main-nav" id="mainNav" aria-label="Primary navigation">
+            <a href="pager/test.html" id="link-test">Find Your Undertone</a>
+            <a href="pager/Hairporosity.html" id="link-porosity">Hair Porosity</a>
+            <a href="pager/makeup.html" id="link-products">Makeup</a>
+            <a href="pager/colores.html" id="link-palette">Color Palette</a>
+            <a href="pager/haircolors.html" id="link-hair">Hair Colors</a>
+        </nav>
+
+        <button class="language-button" id="langBtn" type="button" aria-label="Switch language">
+            ع
+        </button>
+    </div>
+</header>
+<div id="intro" aria-hidden="true"></div>
+
+
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-editorial">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">THE BEAUTY EDIT · 01</p>
+
+            <p class="hero-kicker">
+                A MORE PERSONAL KIND OF BEAUTY
+            </p>
+
+            <h1 id="card-title">
+                Beauty begins<br>
+                <em>with knowing you.</em>
+            </h1>
+
+            <p class="hero-description" id="card-text">
+                Discover the tones, colors and beauty choices that feel naturally yours.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button-primary" href="pager/test.html" id="undertone-link">
+                    Discover your undertone
+                    <span>↗</span>
+                </a>
+
+                <a class="text-link" href="pager/Hairporosity.html" id="porosity-link">
+                    Explore hair porosity
+                </a>
+
+            </div>
+
+            <div class="hero-index">
+                <span>01</span>
+                <i></i>
+                <span>THE ART OF YOU</span>
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <img
+                src="https://i.pinimg.com/736x/03/4b/09/034b09b16240b3276154fba677addb9a.jpg"
+                alt="Beauty editorial"
+            >
+
+            <div class="image-caption">
+                BEAUTY, WITH INTENTION.
+            </div>
+
+            <div class="vertical-note">
+                LAYCONIC JOURNAL — EST. 2026
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
+
+        <span class="strip-line"></span>
+
+        <p>YOUR FEATURES. YOUR COLORS. YOUR SIGNATURE.</p>
+
+        <span class="strip-line"></span>
+
+    </section>
+
+
+    <!-- UNDERTONE SECTION -->
+    <section class="editorial-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">01 / KNOW YOURSELF</p>
+
+                <h2>
+                    The details <em>make you.</em>
+                </h2>
+            </div>
+
+            <p class="section-intro">
+                A little knowledge can change the way you choose your beauty essentials.
+                Start with what makes you, you.
+            </p>
+
+        </div>
+
+
+        <article class="feature-story" id="infoCard">
+
+            <div class="feature-image">
+
+                <img
+                    src="https://www.glam.com/img/gallery/hairstylist-and-artistic-director-on-the-role-your-skin-undertone-plays-when-choosing-a-hair-color/intro-1669847807.jpg"
+                    alt="Natural beauty portrait"
+                >
+
+                <span class="photo-number">01</span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <p class="eyebrow">THE SKIN EDIT</p>
+
+                <h3 id="infoTitle">
+                    Find your undertone
+                </h3>
+
+                <p class="story-lead" id="shortDesc">
+                    The subtle color beneath your skin makes all the difference.
+                </p>
+
+                <p class="story-body" id="fullDesc"></p>
+
+                <button
+                    class="text-link-button"
+                    id="toggleBtn"
+                    type="button"
+                    onclick="toggleInfo()"
+                >
+                    Read the story
+                    <span>↗</span>
+                </button>
+
+                <a class="button-outline" href="pager/test.html">
+                    TAKE THE UNDERTONE TEST
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- HAIR POROSITY SECTION -->
+    <section class="editorial-section split-section">
+
+        <article class="split-story" id="hairCard">
+
+            <div class="split-image">
+
+                <img
+                    src="https://global.vitagreen.com/cdn/shop/articles/how-to-care-style-the-4-hair-types-for-african-americans-396917.png?v=1744881351"
+                    alt="Glossy hair editorial"
+                >
+
+            </div>
+
+
+            <div class="split-copy">
+
+                <p class="eyebrow">02 / THE HAIR EDIT</p>
+
+                <h3 id="hairTitle">
+                    Understand your hair
+                </h3>
+
+                <p id="hairShort">
+                    Discover what your hair needs, starting with its porosity.
+                </p>
+
+                <p class="story-body" id="hairFull"></p>
+
+                <button
+                    class="text-link-button"
+                    id="hairBtn"
+                    type="button"
+                    onclick="toggleHair()"
+                >
+                    Read the story
+                    <span>↗</span>
+                </button>
+
+                <a class="button-outline" href="pager/Hairporosity.html">
+                    DISCOVER HAIR POROSITY
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <div class="side-quote">
+
+            <span class="quote-mark">“</span>
+
+            <p>
+                THE BEST BEAUTY ROUTINE IS THE ONE THAT UNDERSTANDS YOU.
+            </p>
+
+            <span class="quote-rule"></span>
+
+            <small>THE LAYCONIC POINT OF VIEW</small>
+
+        </div>
+
+    </section>
+
+
+    <!-- BEAUTY DIRECTORY -->
+    <section class="beauty-directory">
+
+        <div class="directory-heading">
+
+            <p class="eyebrow">THE LAYCONIC DIRECTORY</p>
+
+            <h2>
+                Your beauty, <em>beautifully considered.</em>
+            </h2>
+
+            <p>
+                Explore the edits made to help you find what works for you.
+            </p>
+
+        </div>
+
+
+        <div class="directory-grid">
+
+
+            <!-- MAKEUP -->
+            <a
+                class="directory-card directory-large"
+                href="pager/makeup.html"
+                id="makeupCard"
+            >
+
+                <img
+                    src="https://i.pinimg.com/originals/5b/86/e9/5b86e9ab8273d036334eaf74d5698728.gif"
+                    alt="Makeup products"
+                >
+
+                <span class="directory-number">01</span>
+
+                <span class="directory-overlay">
+
+                    <small>THE MAKEUP EDIT</small>
+
+                    <strong id="makeupTitle">
+                        Makeup products
+                    </strong>
+
+                    <span id="makeupShort">
+                        Find shades that complement your undertone.
+                    </span>
+
+                    <b id="makeupBtn">
+                        EXPLORE THE EDIT ↗
+                    </b>
+
+                </span>
+
+            </a>
+
+
+            <!-- HAIR COLORS -->
+            <a
+                class="directory-card"
+                href="pager/haircolors.html"
+                id="hairColorCard"
+            >
+
+                <img
+                    src="https://i.pinimg.com/originals/98/3d/da/983dda59881c584b7f8eac1182dd698e.gif"
+                    alt="Hair color inspiration"
+                >
+
+                <span class="directory-number">02</span>
+
+                <span class="directory-overlay">
+
+                    <small>THE COLOR EDIT</small>
+
+                    <strong id="hairColorTitle">
+                        Hair color guide
+                    </strong>
+
+                    <span id="hairColorText">
+                        Explore hair colors for your features.
+                    </span>
+
+                    <b id="hairColorBtn">
+                        DISCOVER COLORS ↗
+                    </b>
+
+                </span>
+
+            </a>
+
+
+            <!-- COLOR PALETTE -->
+            <a
+                class="directory-card"
+                href="pager/colores.html"
+                id="ColorCard"
+            >
+
+                <img
+                    src="https://i.pinimg.com/originals/94/1d/e2/941de27aeeb114e243732a351cec9f9c.gif"
+                    alt="Coordinated color palette"
+                >
+
+                <span class="directory-number">03</span>
+
+                <span class="directory-overlay">
+
+                    <small>THE PALETTE EDIT</small>
+
+                    <strong id="colorTitle">
+                        Your color palette
+                    </strong>
+
+                    <span id="colorShort">
+                        Discover colors that bring your look together.
+                    </span>
+
+                    <b id="colorBtn">
+                        FIND YOUR PALETTE ↗
+                    </b>
+
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+    <section class="closing-banner">
+
+        <p class="eyebrow">A NOTE FROM LAYCONIC</p>
+
+        <h2>
+            Beauty is not about changing who you are.
+            <br>
+            <em>It is about seeing yourself clearly.</em>
+        </h2>
+
+        <a href="pager/test.html" class="closing-link">
+            BEGIN YOUR BEAUTY EDIT
+            <span>↗</span>
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer site-footer--detailed">
+    <div class="footer-main">
+        <div class="footer-brand">
+            <a class="footer-wordmark" href="index.html">
+                LAYCONIC<span>.</span>
+            </a>
+            <p class="footer-description">
+                A more personal kind of beauty.
+                Discover your undertone, understand your hair porosity,
+                and curate shades and colors tailored to your features.
+            </p>
+            <span class="footer-edition">THE BEAUTY EDIT · ISSUE 01 · EST. 2026</span>
+        </div>
+
+        <div class="footer-column">
+            <h4>EXPLORE</h4>
+            <a href="index.html">Home</a>
+            <a href="pager/test.html">Find Your Undertone</a>
+            <a href="pager/Hairporosity.html">Hair Porosity</a>
+            <a href="pager/makeup.html">Makeup</a>
+            <a href="pager/colores.html">Color Palette</a>
+            <a href="pager/haircolors.html">Hair Colors</a>
+        </div>
+
+        <div class="footer-column footer-contact">
+            <h4>GET IN TOUCH</h4>
+            <p>Have a question, feedback, or collaboration idea?</p>
+            <a href="mailto:layan.turki@example.com">layan.prog26@gmail.com</a>
+            <a
+                href="https://www.linkedin.com/in/layan-alqahtani-461957387/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LinkedIn ↗
+            </a>
+        </div>
+
+        <div class="footer-column footer-developer">
+            <h4>THE CREATOR</h4>
+            <p class="developer-label">DESIGNED & DEVELOPED BY</p>
+            <span class="developer-name">Layan Turki</span>
+            <p class="developer-description">
+                Creative direction, editorial system & front-end engineering.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 LAYCONIC. ALL RIGHTS RESERVED.</span>
+        <span class="footer-bottom-center">THE BEAUTY EDIT · CURATED WITH INTENTION</span>
+        <a href="#top">BACK TO TOP ↑</a>
+    </div>
+</footer>
+
+
+
+<script src="script.js"></script>
+<script src="back-button.js"></script>
+
+</body>
+</html>
