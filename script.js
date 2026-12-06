@@ -28,6 +28,7 @@ const texts = {
         products: "Makeup",
         palette: "Color Palette",
         hair: "Hair Colors",
+        ai: "AI Assistant ",
 
         // INTRO
         introStrip: "YOUR FEATURES. YOUR COLORS. YOUR SIGNATURE.",
@@ -207,6 +208,7 @@ Knowing your hair porosity allows you to choose products that work best for your
         products: "المكياج",
         palette: "لوحة الألوان",
         hair: "ألوان الشعر",
+        ai: "مساعدك في الجمال",
 
         // INTRO
         introStrip: "ملامحك. ألوانك. بصمتك الخاصة.",
@@ -422,7 +424,8 @@ function updateUI() {
         "link-porosity": t.testPorosity,
         "link-products": t.products,
         "link-palette": t.palette,
-        "link-hair": t.hair
+        "link-hair": t.hair,
+        "link-ai": t.ai,
     };
 
     for (const id in links) {
