@@ -1,3 +1,15 @@
+<?php
+session_start();
+
+$isLoggedIn  = isset($_SESSION['user_email']);
+$userEmail   = $_SESSION['user_email'] ?? '';
+$userName    = $_SESSION['user_name'] ?? '';
+$authError   = $_SESSION['auth_error'] ?? '';
+$authSuccess = $_SESSION['auth_success'] ?? '';
+$authMode    = $_SESSION['auth_mode'] ?? 'login';
+
+unset($_SESSION['auth_error'], $_SESSION['auth_success'], $_SESSION['auth_mode']);
+?>
 <!DOCTYPE html>
 <html lang="en" id="html" dir="ltr">
 <head>
@@ -17,6 +29,156 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+ <style>
+        .site-header .header-inner {
+            position: relative;
+        }
+        .brand-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .brand-auth-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 11px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+        .brand-auth-btn,
+        .brand-logout-link,
+        .brand-user-tag {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: #ffffff !important;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .brand-auth-btn:hover,
+        .brand-logout-link:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+        .auth-flash {
+            max-width: 1200px;
+            margin: 12px auto 0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .auth-flash--error {
+            background: #fdecec;
+            color: #8b1e24;
+            border: 1px solid #f3b7bc;
+        }
+        .auth-flash--success {
+            background: #ecf8f0;
+            color: #195c32;
+            border: 1px solid #b4e3c4;
+        }
+        .auth-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 10, 16, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .auth-modal-backdrop.is-open {
+            display: flex;
+        }
+        .auth-modal {
+            background: #fffdfb;
+            color: #261018;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        .auth-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #421b29;
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #eadce1;
+            padding-bottom: 10px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #421b29;
+            background: transparent;
+            color: #421b29;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .auth-tab.is-active {
+            background: #421b29;
+            color: #fff;
+        }
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .auth-form.is-active {
+            display: flex;
+        }
+        .auth-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #421b29;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbb4bd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .auth-submit {
+            margin-top: 6px;
+            background: #421b29;
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .auth-hint {
+            font-size: 12px;
+            color: #6b4b56;
+            margin: 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -32,17 +194,29 @@
             <span></span>
         </button>
 
-        <a class="wordmark" href="index.html">
-            LAYCONIC<span>.</span>
-        </a>
+        <div class="brand-stack">
+            <a class="wordmark" href="index.php">
+                LAYCONIC<span>.</span>
+            </a>
+            <div class="brand-auth-row">
+                <?php if ($isLoggedIn): ?>
+                    <span class="brand-user-tag"><?= htmlspecialchars($userEmail, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span>·</span>
+                    <a class="brand-logout-link" href="auth/logout.php">Logout</a>
+                <?php else: ?>
+                    <button type="button" class="brand-auth-btn" onclick="openAuthModal('login')">Login</button>
+                    <span>/</span>
+                    <button type="button" class="brand-auth-btn" onclick="openAuthModal('register')">Sign Up</button>
+                <?php endif; ?>
+            </div>
+        </div>
 
         <nav class="nav main-nav" id="mainNav" aria-label="Primary navigation">
             <a href="pager/test.html" id="link-test">Find Your Undertone</a>
             <a href="pager/Hairporosity.html" id="link-porosity">Hair Porosity</a>
-             <a href="pager/beauty-chat.html" id="link-ai">AI Assistant </a>
+            <a href="pager/beauty-chat.html" id="link-ai">AI Assistant </a>
             <a href="pager/colores.html" id="link-palette">Color Palette</a>
             <a href="pager/haircolors.html" id="link-hair">Hair Colors</a>
-            
         </nav>
 
         <button class="language-button" id="langBtn" type="button" aria-label="Switch language">
@@ -50,9 +224,56 @@
         </button>
     </div>
 </header>
+
+<?php if ($authError !== ''): ?>
+    <div class="auth-flash auth-flash--error">
+        <?= htmlspecialchars($authError, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
+
+<?php if ($authSuccess !== ''): ?>
+    <div class="auth-flash auth-flash--success">
+        <?= htmlspecialchars($authSuccess, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
+
+<!-- نافذة تسجيل الدخول وإنشاء الحساب -->
+<div class="auth-modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <button type="button" class="auth-modal-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+        <h3 id="authModalTitle" style="margin: 0 0 14px; color: #421b29;">LAYCONIC Account</h3>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Sign Up</button>
+        </div>
+
+        <!-- نموذج تسجيل الدخول: إيميل + باسورد -->
+        <form action="auth/login.php" method="POST" class="auth-form" id="formLogin">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" required placeholder="name@example.com">
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" required placeholder="••••••••">
+
+            <button type="submit" class="auth-submit">Login</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب جديد: إيميل + باسورد فقط -->
+        <form action="auth/register.php" method="POST" class="auth-form" id="formRegister">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" name="email" required placeholder="name@example.com">
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" name="password" required placeholder="Example: Layan2026">
+            <p class="auth-hint">يجب أن تحتوي كلمة المرور على حروف وأرقام.</p>
+
+            <button type="submit" class="auth-submit">Sign Up</button>
+        </form>
+    </div>
+</div>
+
 <div id="intro" aria-hidden="true"></div>
-
-
 
 <main>
 
@@ -420,7 +641,7 @@
 <footer class="site-footer site-footer--detailed">
     <div class="footer-main">
         <div class="footer-brand">
-            <a class="footer-wordmark" href="index.html">
+            <a class="footer-wordmark" href="index.php">
                 LAYCONIC<span>.</span>
             </a>
             <p class="footer-description">
@@ -433,7 +654,7 @@
 
         <div class="footer-column">
             <h4>EXPLORE</h4>
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="pager/test.html">Find Your Undertone</a>
             <a href="pager/Hairporosity.html">Hair Porosity</a>
             <a href="pager/makeup.html">Makeup</a>
@@ -471,7 +692,42 @@
     </div>
 </footer>
 
+<script>
+    const authModal = document.getElementById('authModal');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const formLogin = document.getElementById('formLogin');
+    const formRegister = document.getElementById('formRegister');
 
+    function openAuthModal(mode = 'login') {
+        switchAuthTab(mode);
+        authModal.classList.add('is-open');
+        authModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAuthModal() {
+        authModal.classList.remove('is-open');
+        authModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchAuthTab(mode) {
+        const isRegister = mode === 'register';
+        tabLogin.classList.toggle('is-active', !isRegister);
+        tabRegister.classList.toggle('is-active', isRegister);
+        formLogin.classList.toggle('is-active', !isRegister);
+        formRegister.classList.toggle('is-active', isRegister);
+    }
+
+    authModal.addEventListener('click', function (e) {
+        if (e.target === authModal) {
+            closeAuthModal();
+        }
+    });
+
+    <?php if ($authError !== ''): ?>
+    openAuthModal(<?= json_encode($authMode) ?>);
+    <?php endif; ?>
+</script>
 
 <script src="script.js"></script>
 <script src="back-button.js"></script>
